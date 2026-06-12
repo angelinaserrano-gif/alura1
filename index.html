@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mona Lisa - Olhos Seguem o Mouse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mona Lisa</h1>
+        <p class="subtitle">Os olhos seguem seu mouse</p>
+        
+        <svg class="mona-lisa" width="400" height="500" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Fundo (céu e paisagem) -->
+            <defs>
+                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#a8c5d8;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#d4a574;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="skinTone" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#f4d9c6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#e8c9b8;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            
+            <!-- Céu e fundo -->
+            <rect width="400" height="500" fill="url(#skyGradient)"/>
+            
+            <!-- Paisagem ao fundo -->
+            <path d="M 0 350 Q 100 300 200 320 T 400 350 L 400 500 L 0 500 Z" fill="#8b7355" opacity="0.3"/>
+            <path d="M 0 380 Q 100 360 200 370 T 400 380 L 400 500 L 0 500 Z" fill="#a0826d" opacity="0.4"/>
+            
+            <!-- Cabeça (forma geral) -->
+            <ellipse cx="200" cy="150" rx="90" ry="100" fill="url(#skinTone)" stroke="#d4a574" stroke-width="2"/>
+            
+            <!-- Cabelo -->
+            <path d="M 120 120 Q 110 80 150 60 Q 200 40 250 60 Q 290 80 280 120 Q 270 140 200 145 Q 130 140 120 120 Z" fill="#3d2817" stroke="#2a1810" stroke-width="1"/>
+            
+            <!-- Franja -->
+            <path d="M 140 120 L 145 100 L 160 105 L 155 120 Z" fill="#3d2817"/>
+            <path d="M 160 120 L 165 98 L 180 103 L 175 120 Z" fill="#3d2817"/>
+            <path d="M 180 120 L 185 95 L 200 100 L 195 120 Z" fill="#3d2817"/>
+            <path d="M 200 120 L 205 95 L 220 100 L 215 120 Z" fill="#3d2817"/>
+            <path d="M 220 120 L 225 98 L 240 103 L 235 120 Z" fill="#3d2817"/>
+            <path d="M 240 120 L 245 100 L 260 105 L 255 120 Z" fill="#3d2817"/>
+            
+            <!-- Pescoço -->
+            <rect x="175" y="230" width="50" height="40" fill="url(#skinTone)" stroke="#d4a574" stroke-width="1" rx="5"/>
+            
+            <!-- Ombro/Corpo -->
+            <ellipse cx="200" cy="290" rx="110" ry="80" fill="#6b4423" stroke="#5a3817" stroke-width="2"/>
+            <path d="M 90 280 Q 80 320 100 380 L 200 420 L 300 380 Q 320 320 310 280 Z" fill="#8b5a2b" stroke="#704020" stroke-width="1"/>
+            
+            <!-- Mão esquerda (visível) -->
+            <ellipse cx="110" cy="330" rx="35" ry="50" fill="url(#skinTone)" stroke="#d4a574" stroke-width="1" transform="rotate(-30 110 330)"/>
+            <circle cx="90" cy="305" r="8" fill="url(#skinTone)" stroke="#d4a574" stroke-width="1"/>
+            <circle cx="85" cy="315" r="7" fill="url(#skinTone)" stroke="#d4a574" stroke-width="1"/>
+            
+            <!-- Nariz -->
+            <path d="M 200 160 L 195 200 L 205 200 Z" fill="#e8c9b8" stroke="#d4a574" stroke-width="1"/>
+            <line x1="195" y1="195" x2="190" y2="205" stroke="#d4a574" stroke-width="0.5" opacity="0.6"/>
+            <line x1="205" y1="195" x2="210" y2="205" stroke="#d4a574" stroke-width="0.5" opacity="0.6"/>
+            
+            <!-- Boca (sorriso misterioso) -->
+            <path d="M 170 250 Q 200 265 230 250" stroke="#c9827d" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M 172 250 Q 200 260 228 250" stroke="#d9a090" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
+            
+            <!-- Olho esquerdo (branco) -->
+            <ellipse id="eyeLeftWhite" cx="165" cy="140" rx="18" ry="22" fill="#ffffff" stroke="#2a1810" stroke-width="1.5"/>
+            
+            <!-- Olho direito (branco) -->
+            <ellipse id="eyeRightWhite" cx="235" cy="140" rx="18" ry="22" fill="#ffffff" stroke="#2a1810" stroke-width="1.5"/>
+            
+            <!-- Íris esquerda -->
+            <circle id="irisLeft" cx="165" cy="145" r="10" fill="#6b4423" stroke="#3d2817" stroke-width="1"/>
+            
+            <!-- Íris direita -->
+            <circle id="irisRight" cx="235" cy="145" r="10" fill="#6b4423" stroke="#3d2817" stroke-width="1"/>
+            
+            <!-- Pupila esquerda -->
+            <circle id="pupilLeft" cx="165" cy="145" r="6" fill="#000000"/>
+            <circle cx="165" cy="142" r="2" fill="#ffffff" opacity="0.7"/>
+            
+            <!-- Pupila direita -->
+            <circle id="pupilRight" cx="235" cy="145" r="6" fill="#000000"/>
+            <circle cx="235" cy="142" r="2" fill="#ffffff" opacity="0.7"/>
+            
+            <!-- Sobrancelhas -->
+            <path d="M 145 120 Q 165 115 180 120" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M 220 120 Q 235 115 255 120" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
+            
+            <!-- Detalhes faciais (sombras) -->
+            <ellipse cx="140" cy="180" rx="15" ry="25" fill="#3d2817" opacity="0.1"/>
+            <ellipse cx="260" cy="180" rx="15" ry="25" fill="#3d2817" opacity="0.1"/>
+            
+            <!-- Detalhes das maçãs do rosto -->
+            <ellipse cx="130" cy="200" rx="20" ry="15" fill="#d4a574" opacity="0.3"/>
+            <ellipse cx="270" cy="200" rx="20" ry="15" fill="#d4a574" opacity="0.3"/>
+        </svg>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
